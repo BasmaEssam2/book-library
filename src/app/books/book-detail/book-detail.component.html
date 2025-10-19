@@ -1,0 +1,16 @@
+<div *ngIf="book; else noBook">
+  <img [src]="book.coverUrl" width="200" alt="Book cover"/>
+  <h2>{{ book.title }}</h2>
+  <p><strong>Author:</strong> {{ book.author }}</p>
+  <p *ngIf="book.year"><strong>Year:</strong> {{ book.year }}</p>
+  <p *ngIf="book.description">{{ book.description }}</p>
+
+  <button [routerLink]="['edit']">Edit</button>
+  <button (click)="goBack()">Back</button>
+</div>
+
+<ng-template #noBook>
+  <p>Book not found.</p>
+</ng-template>
+
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>

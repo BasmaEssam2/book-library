@@ -1,0 +1,26 @@
+<h2 *ngIf="isEditMode; else createTitle">Edit Book</h2>
+<ng-template #createTitle><h2>New Book</h2></ng-template>
+
+<form (ngSubmit)="save()" #bookForm="ngForm">
+  <div>
+    <label>Title</label>
+    <input name="title" [(ngModel)]="book.title" required />
+  </div>
+  <div>
+    <label>Author</label>
+    <input name="author" [(ngModel)]="book.author" required />
+  </div>
+  <div>
+    <label>Year</label>
+    <input name="year" type="number" [(ngModel)]="book.year" />
+  </div>
+  <div>
+    <label>Description</label>
+    <textarea name="description" [(ngModel)]="book.description"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="bookForm.invalid">Save</button>
+  <button type="button" (click)="cancel()">Cancel</button>
+</form>
+
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>

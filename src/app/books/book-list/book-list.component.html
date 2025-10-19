@@ -1,0 +1,12 @@
+<h2>Books</h2>
+<button routerLink="/books/new">Add New Book</button>
+
+<ul>
+  <li style="display: flex; align-items: center; margin-bottom: 10px;" *ngFor="let book of books">
+    <img [src]="book.coverUrl" width="50" height="50"/>
+    <a style="margin-left: 10px;" [routerLink]="[book.id]" class="center-text">{{ book.title }} — {{ book.author }}</a>
+    <button (click)="deleteBook(book.id)">Delete</button>
+  </li>
+</ul>
+
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
